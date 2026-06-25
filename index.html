@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanjana Gorantala — Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink-light: #FAD6E8;
+      --pink-mid: #F4C0D1;
+      --pink-dark: #D4537E;
+      --pink-deep: #A8365A;
+      --pink-text: #2A0A18;
+      --pink-muted: #7A3050;
+      --pink-sub: #9B3D62;
+      --gold: #C2860A;
+      --gold-dark: #8A5C00;
+      --gold-light: #FDF0CC;
+      --gold-bg: #FFF5E6;
+      --card-bg: #FFFAF8;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #FDF8FA;
+      color: var(--pink-text);
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── NAV ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(253, 248, 250, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #F4C0D144;
+      padding: 0 2rem;
+    }
+    nav {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 56px;
+    }
+    .nav-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 18px;
+      color: var(--pink-text);
+    }
+    .nav-name em { font-style: italic; color: var(--gold); }
+    .nav-links { display: flex; gap: 4px; }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--pink-muted);
+      padding: 6px 13px;
+      border-radius: 100px;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover {
+      background: #FBEAF0;
+      color: var(--pink-deep);
+    }
+
+    /* ── LAYOUT ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 2rem 4rem;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--pink-light);
+      border-radius: 20px;
+      padding: 3rem 2.5rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+    .hero-dots {
+      position: absolute;
+      top: 0; right: 0;
+      width: 260px; height: 100%;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 1rem;
+    }
+    .hero-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: 60px;
+      font-weight: 400;
+      line-height: 1.0;
+      color: var(--pink-text);
+      margin-bottom: 0.8rem;
+    }
+    .hero-name em { font-style: italic; color: var(--gold); }
+    .hero-sub {
+      font-size: 15px;
+      color: var(--pink-muted);
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: 1.75rem;
+    }
+    .hero-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--gold);
+      color: #FFF8EE;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 18px;
+      border-radius: 100px;
+      transition: background 0.15s;
+    }
+    .btn-gold:hover { background: #A86F05; }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: transparent;
+      color: var(--pink-deep);
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 18px;
+      border-radius: 100px;
+      border: 1.5px solid #D4537E88;
+      transition: background 0.15s;
+    }
+    .btn-outline:hover { background: #F4C0D144; }
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid #D4537E33;
+      flex-wrap: wrap;
+    }
+    .stat-val {
+      font-family: 'DM Serif Display', serif;
+      font-size: 30px;
+      color: var(--gold);
+    }
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--pink-sub);
+      margin-top: 3px;
+    }
+
+    /* ── SECTION LABEL ── */
+    .sec-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 500;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .sec-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, #D4537E44, transparent);
+    }
+
+    section { margin-bottom: 3rem; }
+
+    /* ── PROJECTS ── */
+    .proj-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .proj-card {
+      background: var(--card-bg);
+      border: 1px solid var(--pink-mid);
+      border-radius: 16px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .proj-card:hover {
+      border-color: var(--pink-dark);
+      transform: translateY(-2px);
+    }
+    .proj-card.featured {
+      grid-column: span 2;
+      background: var(--gold-bg);
+      border-color: #E8B84B55;
+    }
+    .proj-card.featured:hover { border-color: var(--gold); }
+    .proj-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .proj-card-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .proj-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .proj-icon.gold { background: var(--gold-light); color: var(--gold-dark); }
+    .proj-icon.pink { background: #FBEAF0; color: #993556; }
+    .proj-icon.rose { background: #FAECE7; color: #993C1D; }
+    .proj-name { font-size: 15px; font-weight: 500; color: var(--pink-text); }
+    .proj-gh {
+      font-size: 12px;
+      color: var(--gold);
+      display: flex; align-items: center; gap: 4px;
+      flex-shrink: 0;
+      transition: color 0.15s;
+    }
+    .proj-gh:hover { color: var(--gold-dark); }
+    .proj-desc {
+      font-size: 13px;
+      color: var(--pink-muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+    .proj-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .proj-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+    .proj-tag {
+      font-size: 11px;
+      background: #FFF0F5;
+      color: #993556;
+      padding: 3px 9px;
+      border-radius: 100px;
+      border: 0.5px solid var(--pink-mid);
+    }
+    .badge {
+      font-size: 10px;
+      padding: 3px 9px;
+      border-radius: 100px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .b-hack { background: var(--gold-light); color: #7A4A00; }
+    .b-win { background: #FBEAF0; color: #72243E; }
+    .b-res { background: var(--gold-bg); color: #8A5C00; }
+
+    /* ── AWARDS ── */
+    .award-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid #F4C0D166;
+    }
+    .award-item:last-child { border-bottom: none; }
+    .award-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 26px;
+      color: var(--gold);
+      min-width: 32px;
+      line-height: 1;
+    }
+    .award-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--pink-text);
+      margin-bottom: 4px;
+    }
+    .award-sub {
+      font-size: 13px;
+      color: var(--pink-sub);
+      line-height: 1.55;
+    }
+
+    /* ── SKILLS ── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+    }
+    .sk-group {
+      border: 1px solid var(--pink-mid);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      background: var(--card-bg);
+    }
+    .sk-label {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 0.65rem;
+    }
+    .sk-item {
+      font-size: 13px;
+      color: var(--pink-muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 3px 0;
+    }
+    .sk-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--pink-dark);
+      flex-shrink: 0;
+    }
+
+    /* ── INTERESTS ── */
+    .interests-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .interest-card {
+      border-radius: 16px;
+      padding: 1.4rem 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.2s;
+    }
+    .interest-card:hover { transform: translateY(-2px); }
+    .interest-card.space { background: var(--gold-bg); border: 1px solid #E8B84B55; }
+    .interest-card.nails { background: #FBEAF0; border: 1px solid var(--pink-mid); }
+    .interest-card.fitness { background: var(--card-bg); border: 1px solid #F4C0D188; }
+    .interest-icon { font-size: 28px; }
+    .interest-icon.gold { color: var(--gold); }
+    .interest-icon.pink { color: var(--pink-dark); }
+    .interest-icon.rose { color: #993C1D; }
+    .interest-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--pink-text);
+    }
+    .interest-desc {
+      font-size: 13px;
+      color: var(--pink-muted);
+      line-height: 1.65;
+    }
+
+    /* ── CONTACT ── */
+    .contact-band {
+      background: var(--pink-light);
+      border-radius: 20px;
+      padding: 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      border: 1.5px solid #D4537E44;
+    }
+    .contact-heading {
+      font-family: 'DM Serif Display', serif;
+      font-size: 28px;
+      color: var(--pink-text);
+      margin-bottom: 4px;
+    }
+    .contact-sub {
+      font-size: 14px;
+      color: var(--pink-sub);
+    }
+    .contact-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .c-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: 100px;
+      border: 1px solid #D4537E88;
+      color: var(--pink-deep);
+      background: #FFF0F5;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .c-link:hover {
+      background: var(--pink-mid);
+      border-color: var(--pink-dark);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--pink-sub);
+      padding: 1.5rem 0 2rem;
+      opacity: 0.7;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 640px) {
+      .hero-name { font-size: 40px; }
+      .proj-grid { grid-template-columns: 1fr; }
+      .proj-card.featured { grid-column: span 1; }
+      .interests-grid { grid-template-columns: 1fr; }
+      .contact-band { flex-direction: column; align-items: flex-start; }
+      nav .nav-links { gap: 0; }
+      .nav-links a { font-size: 12px; padding: 6px 9px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="nav-name">Sanjana <em>G.</em></div>
+      <div class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#awards">Awards</a>
+        <a href="#skills">Skills</a>
+        <a href="#interests">Interests</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <div class="hero">
+      <svg class="hero-dots" viewBox="0 0 260 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <pattern id="dots" x="0" y="0" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.8" fill="#D4537E"/>
+        </pattern>
+        <rect width="260" height="400" fill="url(#dots)"/>
+      </svg>
+      <div class="hero-eyebrow">Open to summer 2026 internships &amp; research</div>
+      <div class="hero-name">Sanjana<br><em>Gorantala</em></div>
+      <p class="hero-sub">CS + Data Science freshman at Rutgers. Hackathon winner, case competition champion, and Backend SWE Fellow — passionate about data analytics and building things that matter.</p>
+      <div class="hero-links">
+        <a class="btn-gold" href="https://github.com/sg2378-byte" target="_blank" rel="noopener">
+          <i class="ti ti-brand-github"></i> GitHub
+        </a>
+        <a class="btn-outline" href="https://www.linkedin.com/in/sanjana-gorantala-17a711379" target="_blank" rel="noopener">
+          <i class="ti ti-brand-linkedin"></i> LinkedIn
+        </a>
+        <a class="btn-outline" href="mailto:sanjanagorantala@gmail.com">
+          <i class="ti ti-mail"></i> Email
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-val">3×</div><div class="stat-lbl">Competition wins</div></div>
+        <div><div class="stat-val">3</div><div class="stat-lbl">Hackathons</div></div>
+        <div><div class="stat-val">'29</div><div class="stat-lbl">Rutgers graduation</div></div>
+      </div>
+    </div>
+
+    <!-- PROJECTS -->
+    <section id="projects">
+      <div class="sec-label">Projects</div>
+      <div class="proj-grid">
+
+        <div class="proj-card featured">
+          <div class="proj-card-top">
+            <div class="proj-card-title-row">
+              <div class="proj-icon gold"><i class="ti ti-world"></i></div>
+              <div>
+                <div class="proj-name">LumiLight</div>
+                <span class="badge b-hack">HackHERS · Mar 2026</span>
+              </div>
+            </div>
+            <a class="proj-gh" href="https://github.com/sg2378-byte" target="_blank" rel="noopener">
+              <i class="ti ti-external-link"></i> GitHub
+            </a>
+          </div>
+          <p class="proj-desc">Full-stack web app visualizing light pollution on an interactive globe. Color-coded intensity levels (low / medium / high), a scrollable historical timeline, and Bortle scale sky quality estimates. Built the interactive map page and integrated geolocation to center the map on the user's current position. Debugged intensity alignment logic across geographically diverse datasets with Git and GitHub Live Share.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">React</span>
+            <span class="proj-tag">Vite</span>
+            <span class="proj-tag">Leaflet.js</span>
+            <span class="proj-tag">Firebase</span>
+            <span class="proj-tag">Gemini API</span>
+            <span class="proj-tag">OpenStreetMap</span>
+            <span class="proj-tag">Git</span>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-card-top">
+            <div class="proj-card-title-row">
+              <div class="proj-icon gold"><i class="ti ti-chart-bar"></i></div>
+              <div>
+                <div class="proj-name">Pipeline</div>
+                <span class="badge b-win">KPMG winner</span>
+              </div>
+            </div>
+            <a class="proj-gh" href="https://github.com/sg2378-byte" target="_blank" rel="noopener">
+              <i class="ti ti-external-link"></i>
+            </a>
+          </div>
+          <p class="proj-desc">Won BITS Innovate × KPMG with Pipeline — a data-driven application built around structured analytical and business frameworks. Delivered a consulting-style presentation to industry judges.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Data analysis</span>
+            <span class="proj-tag">Strategy</span>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-card-top">
+            <div class="proj-card-title-row">
+              <div class="proj-icon pink"><i class="ti ti-microphone"></i></div>
+              <div>
+                <div class="proj-name">Voice AI — GreyHacks</div>
+                <span class="badge b-hack">Best ElevenLabs</span>
+              </div>
+            </div>
+            <a class="proj-gh" href="https://github.com/sg2378-byte" target="_blank" rel="noopener">
+              <i class="ti ti-external-link"></i>
+            </a>
+          </div>
+          <p class="proj-desc">Integrated ElevenLabs' voice AI API into a collaborative project at Rutgers Grey Matter Society's GreyHacks 2026. Awarded best use of ElevenLabs across all submissions.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">ElevenLabs API</span>
+            <span class="proj-tag">JavaScript</span>
+            <span class="proj-tag">Voice AI</span>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-card-top">
+            <div class="proj-card-title-row">
+              <div class="proj-icon rose"><i class="ti ti-telescope"></i></div>
+              <div>
+                <div class="proj-name">Light Pollution Research</div>
+                <span class="badge b-res">Jan–May 2026</span>
+              </div>
+            </div>
+          </div>
+          <p class="proj-desc">Researched the effects of light pollution on astronomical observations and proposed a data-driven application to analyze environmental conditions and support clearer imaging. Rutgers Writing for Business &amp; Professions.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Astronomy</span>
+            <span class="proj-tag">Research</span>
+            <span class="proj-tag">Data</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- AWARDS -->
+    <section id="awards">
+      <div class="sec-label">Awards</div>
+      <div class="award-item">
+        <div class="award-num">01</div>
+        <div>
+          <div class="award-title">Johnson &amp; Johnson University Case Competition — 1st place</div>
+          <div class="award-sub">Developed and presented a data-driven business strategy to a panel of J&amp;J industry professionals at a university-wide competition. Demonstrated market analysis and strategic communication under pressure. Apr 2026</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-num">02</div>
+        <div>
+          <div class="award-title">BITS Innovate × KPMG Case Competition — 1st place</div>
+          <div class="award-sub">Won with Pipeline, applying structured analytical and business frameworks to a real-world problem with a consulting-style presentation evaluated by industry judges. Mar 2026</div>
+        </div>
+      </div>
+      <div class="award-item">
+        <div class="award-num">03</div>
+        <div>
+          <div class="award-title">GreyHacks 2026 — Best Use of ElevenLabs</div>
+          <div class="award-sub">Category award for best ElevenLabs API integration at Rutgers Grey Matter Society's annual hackathon. Mar 2026</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="sec-label">Skills</div>
+      <div class="skills-grid">
+        <div class="sk-group">
+          <div class="sk-label">Languages</div>
+          <div class="sk-item"><span class="sk-dot"></span>JavaScript</div>
+          <div class="sk-item"><span class="sk-dot"></span>Python</div>
+          <div class="sk-item"><span class="sk-dot"></span>HTML / CSS</div>
+        </div>
+        <div class="sk-group">
+          <div class="sk-label">Frameworks</div>
+          <div class="sk-item"><span class="sk-dot"></span>React</div>
+          <div class="sk-item"><span class="sk-dot"></span>Vite</div>
+          <div class="sk-item"><span class="sk-dot"></span>Leaflet.js</div>
+          <div class="sk-item"><span class="sk-dot"></span>Firebase</div>
+        </div>
+        <div class="sk-group">
+          <div class="sk-label">Data</div>
+          <div class="sk-item"><span class="sk-dot"></span>Google Colab</div>
+          <div class="sk-item"><span class="sk-dot"></span>Sigma</div>
+          <div class="sk-item"><span class="sk-dot"></span>Excel / Sheets</div>
+          <div class="sk-item"><span class="sk-dot"></span>Google Analytics</div>
+        </div>
+        <div class="sk-group">
+          <div class="sk-label">Tools</div>
+          <div class="sk-item"><span class="sk-dot"></span>Git / GitHub</div>
+          <div class="sk-item"><span class="sk-dot"></span>VS Code</div>
+          <div class="sk-item"><span class="sk-dot"></span>Photoshop</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERESTS -->
+    <section id="interests">
+      <div class="sec-label">Beyond the code</div>
+      <div class="interests-grid">
+        <div class="interest-card space">
+          <div class="interest-icon gold"><i class="ti ti-moon-stars" style="font-size:28px;"></i></div>
+          <div class="interest-title">Space &amp; astronomy</div>
+          <p class="interest-desc">Genuinely obsessed with new discoveries in space tech — from James Webb images to Mars missions. I love stargazing and find something deeply exciting about how much of the universe we still don't understand. It's also what inspired LumiLight.</p>
+        </div>
+        <div class="interest-card nails">
+          <div class="interest-icon pink"><i class="ti ti-sparkles" style="font-size:28px;"></i></div>
+          <div class="interest-title">GelX nail art</div>
+          <p class="interest-desc">Nail art is my creative outlet — I especially love doing GelX sets. There's something satisfying about the precision and detail work that honestly isn't so different from debugging code.</p>
+        </div>
+        <div class="interest-card fitness">
+          <div class="interest-icon rose"><i class="ti ti-run" style="font-size:28px;"></i></div>
+          <div class="interest-title">Running &amp; gym</div>
+          <p class="interest-desc">Running and lifting are how I decompress. There's something about moving your body that makes everything clearer — I do some of my best thinking mid-run.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="contact-band">
+        <div>
+          <div class="contact-heading">Let's work together.</div>
+          <div class="contact-sub">Open to internships, research, and collaborations.</div>
+        </div>
+        <div class="contact-links">
+          <a class="c-link" href="mailto:sanjanagorantala@gmail.com">
+            <i class="ti ti-mail"></i> sanjanagorantala@gmail.com
+          </a>
+          <a class="c-link" href="https://www.linkedin.com/in/sanjana-gorantala-17a711379" target="_blank" rel="noopener">
+            <i class="ti ti-brand-linkedin"></i> LinkedIn
+          </a>
+          <a class="c-link" href="https://github.com/sg2378-byte" target="_blank" rel="noopener">
+            <i class="ti ti-brand-github"></i> GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    Built by Sanjana Gorantala · 2026
+  </footer>
+
+</body>
+</html>
